@@ -4,12 +4,12 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-def extract_metadata(file_path):
+def extract_metadata(file_path, base_dir):
     """Extract metadata from markdown file."""
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
             content = f.read()
-            
+
         def clean_description(text):
             # Remove markdown formatting
             text = re.sub(r'#+ *', '', text)
@@ -22,28 +22,31 @@ def extract_metadata(file_path):
             if len(text) > 100:
                 text = text[:97] + '...'
             return text.strip()
-            
+
         # Extract title from first h1 heading
         title_match = re.search(r'^#\s+(.+)$', content, re.MULTILINE)
         title = title_match.group(1) if title_match else Path(file_path).stem.replace('-', ' ').title()
-        
+
         # Extract description from first paragraph after title
         desc_match = re.search(r'^#.*?\n\n(.+?)(?=\n\n|\Z)', content, re.DOTALL)
         description = desc_match.group(1).replace('\n', ' ').strip() if desc_match else ''
         description = clean_description(description)
         # Determine category from directory structure
         category = Path(file_path).parent.name.replace('-', ' ').title()
-        
+
         # Get file modification date
         mod_time = datetime.fromtimestamp(os.path.getmtime(file_path))
         date = mod_time.strftime("%d/%m/%Y")
+
+        # Calculate relative path from base directory
+        rel_path = os.path.relpath(file_path, base_dir)
 
         return {
             'name': title,
             'category': category,
             'description': description,
             'date': date,
-            'path': str(file_path)
+            'path': rel_path
         }
     except Exception as e:
         print(f"Error processing {file_path}: {str(e)}")
@@ -92,19 +95,23 @@ def update_readme(table_content):
         print(f"Error updating README.md: {str(e)}")
 
 def main():
-    prompt_dir = 'prompt-library'
-    prompt_dir_path = Path(prompt_dir)
-    
-    if not prompt_dir_path.is_dir():
-        print(f"Looking for directory: {os.path.abspath(prompt_dir)}")
-        print("Error: prompt_library directory not found!")
-        return
-    
+    # Base directory containing markdown files (same directory as this script)
+    base_dir = Path(os.path.dirname(os.path.abspath(__file__)))
+
+    # Directories to skip when scanning for prompts
+    skip_dirs = {'json', '.git', '__pycache__'}
+
     # Collect all markdown files
     prompts = []
-    for file_path in prompt_dir_path.rglob('*.md'):
+    for file_path in base_dir.rglob('*.md'):
+        # Skip files in excluded directories
+        if any(skip_dir in file_path.parts for skip_dir in skip_dirs):
+            continue
+        # Skip README.md
+        if file_path.name.lower() == 'readme.md':
+            continue
         print(f"Processing file: {file_path}")
-        metadata = extract_metadata(file_path)
+        metadata = extract_metadata(file_path, base_dir)
         if metadata:
             prompts.append(metadata)
     
