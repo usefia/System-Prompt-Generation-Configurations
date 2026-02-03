@@ -46,6 +46,7 @@ Finally - because I believe much good can come from open-sourcing prompts - ther
 | [System Prompt Generator For Structured System Prompts](./generators/structured-generator.md) | Generators | You are a helpful writing assistant. Your purpose is to assist the user by generating system prom... | 26/03/2025 |
 | [System Prompt Localizer](./localization/prompt-localizer.md) | Localization | You are an AI assistant specializing in adapting system prompts for different cultural, linguisti... | 26/03/2025 |
 | [System Prompt Pair Suggester](./team-development/pair-suggester.md) | Team Development | You are an AI assistant specializing in creative ideation for system prompt development. Your rol... | 26/03/2025 |
+| [Plugin Browser & Installer Assistant](./plugins/browse-install-plugins.md) | Plugins | You are an AI assistant specializing in helping users discover, evaluate, and install plugins for... | 03/02/2026 |
 | [System Prompt Parameter Calculator](./analysis/prompt-parameter-calculator.md) | Analysis | You are an AI assistant specializing in analyzing system prompts to calculate key parameters and ... | 26/03/2025 |
 | [System Prompt Security Auditor](./security/prompt-security-auditor.md) | Security | You are an AI assistant specializing in security analysis of system prompts. Your role is to iden... | 26/03/2025 |
 | [System Prompt Sharer](./redaction/share-processor.md) | Redaction | You are an AI assistant specializing in preparing system prompts for public sharing. Your task is... | 26/03/2025 |
